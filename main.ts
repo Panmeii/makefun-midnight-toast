@@ -66,6 +66,23 @@ for (const ingredient of INGREDIENTS) {
     fail(`ingredient missing from text: ${ingredient}`);
   }
 }
+// Exactly one slice in total: the word "slice" must occur once, so no
+// second slice can sneak in under different wording.
+const sliceWords = (text.toLowerCase().match(/\bslice\b/g) || []).length;
+if (sliceWords !== 1) {
+  fail(`expected exactly 1 use of the word "slice", found ${sliceWords}`);
+}
+// All four pantry ingredients must be present, counted distinctly.
+const foundIngredients = INGREDIENTS.filter((i) =>
+  text.toLowerCase().includes(i),
+).length;
+if (foundIngredients !== INGREDIENTS.length) {
+  fail(`expected all ${INGREDIENTS.length} pantry ingredients, found ${foundIngredients}`);
+}
+// The recipe must state its speed: ready in 2 minutes.
+if (!/ready in 2 minutes/i.test(text)) {
+  fail('recipe must state "Ready in 2 minutes"');
+}
 // Steps in order, quantities present.
 let lastIndex = -1;
 for (const marker of STEP_MARKERS) {
